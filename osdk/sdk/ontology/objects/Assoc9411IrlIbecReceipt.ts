@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IbecSectorClassification } from './IbecSectorClassification.js';
-import type { IbecMemberOrganization } from './IbecMemberOrganization.js';
-import type { ComplianceProvenanceEntry } from './ComplianceProvenanceEntry.js';
-import type { IbecPolicyCommittee } from './IbecPolicyCommittee.js';
+import type { Assoc9411IrlIbecSchemeEntry } from './Assoc9411IrlIbecSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,49 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IbecRuleRecord {
+export namespace Assoc9411IrlIbecReceipt {
   export type PropertyKeys =
-    | 'committeeId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCurrentlyActive'
-    | 'memberOrgId'
-    | 'revisionCount'
-    | 'ruleCategory'
-    | 'ruleId'
-    | 'ruleTitle'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly committees: $SingleLinkAccessor<IbecPolicyCommittee>;
-    readonly memberOrganizations: $SingleLinkAccessor<IbecMemberOrganization>;
-    readonly provenanceEntry: ComplianceProvenanceEntry.ObjectSet;
-    readonly sectorClassification: IbecSectorClassification.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411IrlIbecSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommitteeId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly committeeId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,39 +70,39 @@ export namespace IbecRuleRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsCurrentlyActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCurrentlyActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberOrgId'
+     *   display name: 'ReceiptId'
      */
-    readonly memberOrgId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RevisionCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly revisionCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCategory'
+     *   display name: 'RootCid'
      */
-    readonly ruleCategory: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ruleId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitle'
+     *   display name: 'StorageBackend'
      */
-    readonly ruleTitle: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -127,38 +115,44 @@ export namespace IbecRuleRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IbecRuleRecord, IbecRuleRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411IrlIbecReceipt, Assoc9411IrlIbecReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IbecRuleRecord.Props = keyof IbecRuleRecord.Props,
-  > = $Osdk.Instance<IbecRuleRecord, OPTIONS, K>;
+    K extends keyof Assoc9411IrlIbecReceipt.Props = keyof Assoc9411IrlIbecReceipt.Props,
+  > = $Osdk.Instance<Assoc9411IrlIbecReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IbecRuleRecord.Props = keyof IbecRuleRecord.Props,
+    K extends keyof Assoc9411IrlIbecReceipt.Props = keyof Assoc9411IrlIbecReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IbecRuleRecord extends $ObjectTypeDefinition {
+export interface Assoc9411IrlIbecReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IbecRuleRecord';
-  primaryKeyApiName: 'ruleId';
+  apiName: 'Assoc9411IrlIbecReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IbecRuleRecord.ObjectSet;
-    props: IbecRuleRecord.Props;
-    linksType: IbecRuleRecord.Links;
-    strictProps: IbecRuleRecord.StrictProps;
-    requiredProps: 'ruleId';
-    apiName: 'IbecRuleRecord';
-    description: 'A single self-regulatory rule or code of practice published by Ibec, with provenance and verification status.';
-    displayName: 'Industry Rule Record';
+    objectSet: Assoc9411IrlIbecReceipt.ObjectSet;
+    props: Assoc9411IrlIbecReceipt.Props;
+    linksType: Assoc9411IrlIbecReceipt.Links;
+    strictProps: Assoc9411IrlIbecReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411IrlIbecReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-IRL-IBEC.';
+    displayName: 'ASSOC-9411-IRL-IBEC Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,39 +160,30 @@ export interface IbecRuleRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      committees: $ObjectMetadata.Link<IbecPolicyCommittee, false>;
-      memberOrganizations: $ObjectMetadata.Link<IbecMemberOrganization, false>;
-      provenanceEntry: $ObjectMetadata.Link<ComplianceProvenanceEntry, true>;
-      sectorClassification: $ObjectMetadata.Link<IbecSectorClassification, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411IrlIbecSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommitteeId'
+       *   display name: 'CanonicalTargetId'
        */
-      committeeId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,39 +205,39 @@ export interface IbecRuleRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCurrentlyActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isCurrentlyActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberOrgId'
+       *   display name: 'ReceiptId'
        */
-      memberOrgId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      revisionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCategory'
+       *   display name: 'RootCid'
        */
-      ruleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'SchemeEntryId'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitle'
+       *   display name: 'StorageBackend'
        */
-      ruleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,22 +250,28 @@ export interface IbecRuleRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.IbecRuleRecord';
+    rid: 'ri.Assoc9411IrlIbecReceipt';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IbecRuleRecord = {
+export const Assoc9411IrlIbecReceipt = {
   type: 'object',
-  apiName: 'IbecRuleRecord',
+  apiName: 'Assoc9411IrlIbecReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IbecRuleRecord',
+    rid: 'ri.Assoc9411IrlIbecReceipt',
   },
-} satisfies IbecRuleRecord & { internalDoNotUseMetadata: { rid: string } } as IbecRuleRecord;
+} satisfies Assoc9411IrlIbecReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411IrlIbecReceipt;

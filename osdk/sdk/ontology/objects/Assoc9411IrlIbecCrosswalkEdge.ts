@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IbecRuleRecord } from './IbecRuleRecord.js';
-import type { FederationAuditTick } from './FederationAuditTick.js';
+import type { Assoc9411IrlIbecConceptNode } from './Assoc9411IrlIbecConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IbecSectorClassification {
+export namespace Assoc9411IrlIbecCrosswalkEdge {
   export type PropertyKeys =
-    | 'classificationDepth'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCurrentVersion'
-    | 'isicCode'
-    | 'parentSectorId'
-    | 'ruleId'
-    | 'sectorId'
-    | 'sectorLabel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditTick: FederationAuditTick.ObjectSet;
-    readonly rules: $SingleLinkAccessor<IbecRuleRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc9411IrlIbecConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationDepth'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly classificationDepth: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,39 +82,33 @@ export namespace IbecSectorClassification {
     /**
      *   property status: active
      *
-     *   display name: 'IsCurrentVersion'
+     *   display name: 'MappingRelation'
      */
-    readonly isCurrentVersion: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentSectorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly parentSectorId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectorId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly sectorId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SectorLabel'
-     */
-    readonly sectorLabel: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,38 @@ export namespace IbecSectorClassification {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IbecSectorClassification, IbecSectorClassification.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc9411IrlIbecCrosswalkEdge,
+    Assoc9411IrlIbecCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IbecSectorClassification.Props = keyof IbecSectorClassification.Props,
-  > = $Osdk.Instance<IbecSectorClassification, OPTIONS, K>;
+    K extends keyof Assoc9411IrlIbecCrosswalkEdge.Props = keyof Assoc9411IrlIbecCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc9411IrlIbecCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IbecSectorClassification.Props = keyof IbecSectorClassification.Props,
+    K extends keyof Assoc9411IrlIbecCrosswalkEdge.Props = keyof Assoc9411IrlIbecCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IbecSectorClassification extends $ObjectTypeDefinition {
+export interface Assoc9411IrlIbecCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IbecSectorClassification';
-  primaryKeyApiName: 'sectorId';
+  apiName: 'Assoc9411IrlIbecCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IbecSectorClassification.ObjectSet;
-    props: IbecSectorClassification.Props;
-    linksType: IbecSectorClassification.Links;
-    strictProps: IbecSectorClassification.StrictProps;
-    requiredProps: 'sectorId';
-    apiName: 'IbecSectorClassification';
-    description: 'An ISIC-based sector classification used to categorize member organizations and rules.';
-    displayName: 'Sector Classification';
+    objectSet: Assoc9411IrlIbecCrosswalkEdge.ObjectSet;
+    props: Assoc9411IrlIbecCrosswalkEdge.Props;
+    linksType: Assoc9411IrlIbecCrosswalkEdge.Links;
+    strictProps: Assoc9411IrlIbecCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc9411IrlIbecCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-9411-IRL-IBEC concepts to external registries.';
+    displayName: 'ASSOC-9411-IRL-IBEC Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +163,42 @@ export interface IbecSectorClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditTick: $ObjectMetadata.Link<FederationAuditTick, true>;
-      rules: $ObjectMetadata.Link<IbecRuleRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Assoc9411IrlIbecConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sectorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationDepth'
+       *   display name: 'CanonicalTargetId'
        */
-      classificationDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +220,33 @@ export interface IbecSectorClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCurrentVersion'
+       *   display name: 'MappingRelation'
        */
-      isCurrentVersion: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentSectorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      parentSectorId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'TargetConceptCode'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectorId'
+       *   display name: 'TargetSchemeCode'
        */
-      sectorId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SectorLabel'
-       */
-      sectorLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +260,23 @@ export interface IbecSectorClassification extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.IbecSectorClassification';
+    rid: 'ri.Assoc9411IrlIbecCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'sectorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IbecSectorClassification = {
+export const Assoc9411IrlIbecCrosswalkEdge = {
   type: 'object',
-  apiName: 'IbecSectorClassification',
+  apiName: 'Assoc9411IrlIbecCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sectorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IbecSectorClassification',
+    rid: 'ri.Assoc9411IrlIbecCrosswalkEdge',
   },
-} satisfies IbecSectorClassification & { internalDoNotUseMetadata: { rid: string } } as IbecSectorClassification;
+} satisfies Assoc9411IrlIbecCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc9411IrlIbecCrosswalkEdge;
